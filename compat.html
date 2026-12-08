@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100b18" />
+    <title>兼容性诊断 · 指尖花间</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6eef4;
+        --muted: #b8a9bb;
+        --line: rgba(255, 226, 235, 0.14);
+        --card: rgba(28, 19, 37, 0.82);
+        --rose: #ffb7c9;
+        --gold: #ffd4a1;
+        --ok: #9fe0bd;
+        --warn: #ffd28f;
+        --bad: #ff9eaa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(1100px 760px at 82% -8%, rgba(146, 65, 126, 0.34), transparent 65%),
+          radial-gradient(900px 700px at 8% 108%, rgba(51, 57, 112, 0.3), transparent 62%),
+          #100b18;
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        padding: 30px 18px 54px;
+      }
+
+      .shell {
+        width: min(880px, 100%);
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 22px;
+        height: 22px;
+        border: 1px solid rgba(255, 212, 177, 0.7);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .back {
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 2px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--gold);
+        font-size: 11px;
+        letter-spacing: 0.24em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 46px);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: 0.01em;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 500;
+      }
+
+      .lede {
+        max-width: 660px;
+        margin: 16px 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .summary::before {
+        content: "";
+        flex: 0 0 8px;
+        width: 8px;
+        height: 8px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+
+      .summary[data-tone="ok"]::before {
+        background: var(--ok);
+        box-shadow: 0 0 14px rgba(159, 224, 189, 0.8);
+      }
+
+      .summary[data-tone="warn"]::before {
+        background: var(--warn);
+        box-shadow: 0 0 14px rgba(255, 210, 143, 0.8);
+      }
+
+      .summary[data-tone="bad"]::before {
+        background: var(--bad);
+        box-shadow: 0 0 14px rgba(255, 158, 170, 0.8);
+      }
+
+      .card {
+        margin-bottom: 16px;
+        padding: 20px 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+
+      .rows {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 11px 0;
+        border-top: 1px solid rgba(255, 226, 235, 0.08);
+      }
+
+      .row:first-child {
+        border-top: 0;
+      }
+
+      .dot {
+        flex: 0 0 7px;
+        width: 7px;
+        height: 7px;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+
+      .row[data-status="pass"] .dot {
+        background: var(--ok);
+      }
+
+      .row[data-status="warn"] .dot {
+        background: var(--warn);
+      }
+
+      .row[data-status="fail"] .dot {
+        background: var(--bad);
+      }
+
+      .row-main {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .row-label {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .row-value {
+        margin-top: 3px;
+        font-size: 13px;
+        line-height: 1.55;
+        word-break: break-word;
+      }
+
+      .row-note {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      button {
+        appearance: none;
+        -webkit-appearance: none;
+        margin-top: 14px;
+        padding: 11px 18px;
+        border: 1px solid rgba(255, 210, 177, 0.55);
+        border-radius: 999px;
+        background: rgba(255, 210, 177, 0.12);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      button[disabled] {
+        opacity: 0.55;
+        cursor: default;
+      }
+
+      .camera-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      video {
+        display: none;
+        width: 100%;
+        max-width: 420px;
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #08060c;
+      }
+
+      pre {
+        max-height: 280px;
+        margin: 12px 0 0;
+        padding: 14px;
+        overflow: auto;
+        border: 1px solid rgba(255, 226, 235, 0.1);
+        border-radius: 12px;
+        background: rgba(8, 6, 12, 0.55);
+        color: #d8c9d7;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 11px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .hint {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 560px) {
+        body {
+          padding: 22px 14px 40px;
+        }
+
+        .card {
+          padding: 17px 15px;
+        }
+
+        .top {
+          margin-bottom: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="top">
+        <a class="brand" href="./">
+          <span class="brand-mark">✿</span>
+          <span>指尖花间</span>
+        </a>
+        <a class="back" href="./">返回花朵 →</a>
+      </div>
+
+      <p class="eyebrow">COMPAT CHECK / 兼容性诊断</p>
+      <h1>先确认它能不能跑。</h1>
+      <p class="lede">
+        在出问题的 QQ / 微信里打开这一页，再在手机系统浏览器里打开同一地址，对比结果。
+        这一页不依赖 Three.js、MediaPipe 或 import map，所以它能打开，至少说明网络和基础网页环境是通的。
+      </p>
+
+      <div id="summary" class="summary" data-tone="info">正在检测…</div>
+
+      <section class="card">
+        <h2>运行环境</h2>
+        <div id="rows" class="rows"></div>
+      </section>
+
+      <section class="card">
+        <h2>摄像头实测</h2>
+        <p class="camera-note">
+          只有 HTTPS 或 localhost 才能请求摄像头。局域网 HTTP 地址在手机上会被浏览器直接禁用摄像头，
+          但花瓣页面仍可以通过鼠标 / 触摸体验。
+        </p>
+        <button id="testCamera" type="button">请求摄像头</button>
+        <div id="cameraMsg" class="camera-note"></div>
+        <video id="cameraPreview" playsinline muted></video>
+      </section>
+
+      <section class="card">
+        <h2>完整报告</h2>
+        <p class="camera-note">把这段文字截图或复制发回来，就能判断是 WebGL、import map 还是摄像头的问题。</p>
+        <pre id="report">正在生成…</pre>
+        <button id="copyReport" type="button">复制报告</button>
+      </section>
+
+      <p class="hint">
+        常见结论：WebGL 2 或 Import Map 显示“不可用”时，主页面会白屏或停在加载态；
+        摄像头 API 不可用时，花朵还能作为鼠标体验运行，但手势识别无法启动。
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var ua = navigator.userAgent || "";
+        var rows = [];
+        var errors = [];
+        var mediaStream = null;
+        var cameraReported = false;
+        var cameraSizeAttempts = 0;
+
+        var rowsEl = document.getElementById("rows");
+        var summaryEl = document.getElementById("summary");
+        var reportEl = document.getElementById("report");
+        var cameraMsg = document.getElementById("cameraMsg");
+        var cameraPreview = document.getElementById("cameraPreview");
+        var testCameraBtn = document.getElementById("testCamera");
+        var copyReportBtn = document.getElementById("copyReport");
+
+        function pushRow(label, status, value, note) {
+          rows.push({
+            label: label,
+            status: status,
+            value: value,
+            note: note || ""
+          });
+        }
+
+        function errorText(error) {
+          if (!error) return "unknown";
+          if (error.name && error.message) return error.name + ": " + error.message;
+          return String(error.message || error);
+        }
+
+        window.addEventListener("error", function (event) {
+          errors.push("error: " + (event.message || "unknown"));
+          render();
+        });
+
+        window.addEventListener("unhandledrejection", function (event) {
+          errors.push("rejection: " + errorText(event.reason));
+          render();
+        });
+
+        function safeContext(kind) {
+          var canvas = document.createElement("canvas");
+          try {
+            return canvas.getContext(kind);
+          } catch (error) {
+            errors.push("getContext(" + kind + "): " + errorText(error));
+            return null;
+          }
+        }
+
+        function rendererName(gl) {
+          if (!gl) return "";
+          try {
+            var info = gl.getExtension("WEBGL_debug_renderer_info");
+            if (info) return gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || "";
+            return gl.getParameter(gl.RENDERER) || "";
+          } catch (error) {
+            return "";
+          }
+        }
+
+        function detect() {
+          var isSecure =
+            typeof window.isSecureContext === "boolean"
+              ? window.isSecureContext
+              : location.protocol === "https:" ||
+                location.hostname === "localhost" ||
+                location.hostname === "127.0.0.1";
+
+          pushRow("页面地址", "info", location.href);
+          pushRow(
+            "安全上下文 Secure Context",
+            isSecure ? "pass" : "fail",
+            isSecure ? "是" : "否",
+            isSecure ? "" : "手机通过 http://局域网IP 打开时，摄像头 API 会被禁用；需要 HTTPS。"
+          );
+
+          var gl2 = safeContext("webgl2");
+          var gl1 = gl2 || safeContext("webgl") || safeContext("experimental-webgl");
+          pushRow(
+            "WebGL 2",
+            gl2 ? "pass" : "fail",
+            gl2 ? "可用" : "不可用",
+            gl2 ? "" : "Three.js r169 需要 WebGL 2；这个浏览器无法渲染主页面。"
+          );
+          pushRow(
+            "WebGL 1",
+            gl1 ? "pass" : "fail",
+            gl1 ? "可用" : "不可用",
+            gl1 && !gl2 ? "只有 WebGL 1 仍不足以运行当前 Three.js 版本。" : ""
+          );
+
+          if (gl2) {
+            pushRow("GPU / Renderer", "info", rendererName(gl2) || "未暴露");
+            pushRow("最大纹理尺寸", "info", String(gl2.getParameter(gl2.MAX_TEXTURE_SIZE)));
+          }
+
+          var moduleSupport = "noModule" in HTMLScriptElement.prototype;
+          var importMapSupport = null;
+          if (typeof HTMLScriptElement.supports === "function") {
+            try {
+              importMapSupport = HTMLScriptElement.supports("importmap");
+            } catch (error) {
+              importMapSupport = null;
+            }
+          }
+          pushRow(
+            "ES Modules",
+            moduleSupport ? "pass" : "fail",
+            moduleSupport ? "支持" : "不支持",
+            moduleSupport ? "" : "主页面使用 type=module，旧 WebView 可能直接白屏。"
+          );
+          pushRow(
+            "Import Map",
+            importMapSupport === true ? "pass" : importMapSupport === false ? "fail" : "warn",
+            importMapSupport === true ? "支持" : importMapSupport === false ? "不支持" : "无法检测",
+            importMapSupport === true
+              ? ""
+              : "主页面通过 importmap 加载本地 three；不支持时 three 模块会解析失败。"
+          );
+
+          var wasmAvailable =
+            typeof WebAssembly === "object" && typeof WebAssembly.instantiate === "function";
+          var wasmValid = false;
+          if (wasmAvailable) {
+            try {
+              wasmValid = WebAssembly.validate(
+                new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])
+              );
+            } catch (error) {
+              errors.push("WebAssembly.validate: " + errorText(error));
+            }
+          }
+          pushRow(
+            "WebAssembly",
+            wasmValid ? "pass" : "fail",
+            wasmValid ? "可用" : "不可用",
+            wasmValid ? "" : "MediaPipe 手部模型依赖 WebAssembly，无法加载。"
+          );
+
+          var mediaDevices = navigator.mediaDevices;
+          var gum = mediaDevices && typeof mediaDevices.getUserMedia === "function";
+          pushRow(
+            "摄像头 API getUserMedia",
+            gum ? "pass" : "fail",
+            gum ? "存在" : "不存在",
+            gum
+              ? isSecure
+                ? ""
+                : "API 存在，但非 HTTPS 下调用会被拒绝。"
+              : "内置 WebView 常不暴露摄像头 API；请用系统浏览器打开，或改用 HTTPS。"
+          );
+
+          pushRow("CPU 核心", "info", String(navigator.hardwareConcurrency || "未知"));
+          pushRow(
+            "设备内存",
+            "info",
+            navigator.deviceMemory ? String(navigator.deviceMemory) + " GB" : "未暴露"
+          );
+          pushRow(
+            "视口 / DPR",
+            "info",
+            window.innerWidth +
+              " × " +
+              window.innerHeight +
+              " @ " +
+              String(window.devicePixelRatio || 1) +
+              "x"
+          );
+          pushRow("语言", "info", navigator.language || "未知");
+          pushRow("User Agent", "info", ua);
+
+          var embedded = "";
+          if (/MicroMessenger/i.test(ua)) embedded = "微信内置浏览器";
+          else if (/MQQBrowser|QQ\//i.test(ua)) embedded = "QQ 内置浏览器";
+          if (embedded) {
+            pushRow(
+              "检测到内置浏览器",
+              "warn",
+              embedded,
+              "内置 WebView 可能限制摄像头、WebGL 或模块加载。优先点右上角“在浏览器打开”。"
+            );
+          }
+        }
+
+        function summarize() {
+          var hardBlock = false;
+          var cameraBlock = false;
+          var importMapUncertain = false;
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            if (row.status !== "fail" && row.status !== "warn") continue;
+            if (row.label === "Import Map" && row.status === "warn") importMapUncertain = true;
+            if (row.status !== "fail") continue;
+            if (
+              row.label === "WebGL 2" ||
+              row.label === "ES Modules" ||
+              row.label === "Import Map" ||
+              row.label === "WebAssembly"
+            ) {
+              hardBlock = true;
+            }
+            if (row.label === "摄像头 API getUserMedia") cameraBlock = true;
+          }
+
+          if (hardBlock) {
+            summaryEl.setAttribute("data-tone", "bad");
+            summaryEl.textContent =
+              "这个内置浏览器缺少运行主页面所需的基础能力（WebGL 2 / 模块 / WASM）。请用系统 Chrome 或 Safari 打开；主页面无法只靠刷新修复。";
+          } else if (importMapUncertain) {
+            summaryEl.setAttribute("data-tone", "warn");
+            summaryEl.textContent =
+              "这个浏览器无法自动确认 Import Map。如果主页面一直白屏或按钮没反应，按“不支持”处理：请用系统浏览器，或把主页面做成 Vite 打包版本。";
+          } else if (cameraBlock) {
+            summaryEl.setAttribute("data-tone", "warn");
+            summaryEl.textContent =
+              "花瓣和鼠标体验应该能运行，但当前浏览器没有开放摄像头 API，手势识别无法启动。请用系统浏览器，或改用 HTTPS。";
+          } else {
+            summaryEl.setAttribute("data-tone", "ok");
+            summaryEl.textContent =
+              "基础能力已通过。如果主页面仍然异常，把下面的完整报告发回来，重点看摄像头实测结果和运行时报错。";
+          }
+        }
+
+        function render() {
+          var i;
+          var html = "";
+          for (i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            html += '<div class="row" data-status="' + row.status + '">';
+            html += '<span class="dot"></span><div class="row-main">';
+            html += '<div class="row-label">' + escapeHtml(row.label) + "</div>";
+            html += '<div class="row-value">' + escapeHtml(row.value) + "</div>";
+            if (row.note) html += '<div class="row-note">' + escapeHtml(row.note) + "</div>";
+            html += "</div></div>";
+          }
+          rowsEl.innerHTML = html;
+          summarize();
+
+          var lines = [];
+          lines.push("Fingertip Bloom / compat report");
+          lines.push("time: " + new Date().toISOString());
+          lines.push("url: " + location.href);
+          lines.push("ua: " + ua);
+          lines.push("");
+          for (i = 0; i < rows.length; i++) {
+            lines.push(
+              "[" + rows[i].status.toUpperCase() + "] " + rows[i].label + ": " + rows[i].value
+            );
+            if (rows[i].note) lines.push("       " + rows[i].note);
+          }
+          if (errors.length) {
+            lines.push("");
+            lines.push("runtime errors:");
+            for (i = 0; i < errors.length; i++) lines.push("- " + errors[i]);
+          }
+          lines.push("");
+          lines.push("camera: " + (cameraMsg.textContent || "未测试"));
+          reportEl.textContent = lines.join("\n");
+        }
+
+        function escapeHtml(value) {
+          return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function reportCameraSize() {
+          if (cameraReported) return;
+          var width = cameraPreview.videoWidth;
+          var height = cameraPreview.videoHeight;
+          if ((!width || !height) && cameraSizeAttempts < 8) {
+            cameraSizeAttempts += 1;
+            cameraMsg.textContent = "成功：摄像头已打开，正在读取分辨率…";
+            window.setTimeout(reportCameraSize, 300);
+            return;
+          }
+          cameraReported = true;
+          cameraMsg.textContent = "成功：摄像头已打开，分辨率约 " + width + " × " + height;
+          pushRow("摄像头实测", "pass", "成功 " + width + " × " + height);
+          render();
+        }
+
+        testCameraBtn.addEventListener("click", function () {
+          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+            cameraMsg.textContent = "当前浏览器没有 navigator.mediaDevices.getUserMedia。";
+            render();
+            return;
+          }
+
+          testCameraBtn.disabled = true;
+          cameraReported = false;
+          cameraSizeAttempts = 0;
+          cameraMsg.textContent = "正在请求摄像头…";
+
+          if (mediaStream) {
+            mediaStream.getTracks().forEach(function (track) {
+              track.stop();
+            });
+            mediaStream = null;
+          }
+
+          navigator.mediaDevices
+            .getUserMedia({
+              video: { facingMode: "user" },
+              audio: false
+            })
+            .then(function (stream) {
+              mediaStream = stream;
+              cameraPreview.srcObject = stream;
+              cameraPreview.style.display = "block";
+              cameraPreview.onloadedmetadata = reportCameraSize;
+              var playResult = cameraPreview.play();
+              if (playResult && typeof playResult.catch === "function") {
+                playResult.catch(function (error) {
+                  errors.push("video.play: " + errorText(error));
+                });
+              }
+              cameraMsg.textContent = "成功：摄像头已打开，正在读取分辨率…";
+              reportCameraSize();
+            })
+            .catch(function (error) {
+              cameraReported = true;
+              cameraMsg.textContent = "失败：" + errorText(error);
+              pushRow("摄像头实测", "fail", errorText(error));
+              render();
+            })
+            .then(function () {
+              testCameraBtn.disabled = false;
+            });
+        });
+
+        copyReportBtn.addEventListener("click", function () {
+          var text = reportEl.textContent || "";
+          var done = function () {
+            copyReportBtn.textContent = "已复制";
+            window.setTimeout(function () {
+              copyReportBtn.textContent = "复制报告";
+            }, 1600);
+          };
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy();
+            });
+          } else {
+            fallbackCopy();
+          }
+
+          function fallbackCopy() {
+            var range = document.createRange();
+            range.selectNodeContents(reportEl);
+            var selection = window.getSelection();
+            if (selection) {
+              selection.removeAllRanges();
+              selection.addRange(range);
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (error) {
+                copyReportBtn.textContent = "请手动选择上方文本";
+              }
+            }
+          }
+        });
+
+        detect();
+        render();
+        window.__bloomCompat = {
+          rows: rows,
+          errors: errors,
+          report: function () {
+            return reportEl.textContent;
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>
