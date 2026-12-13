@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的作品 · 杨杰</title>
+    <meta name="description" content="杨杰的作品：使用 Three.js 制作的战机模型展示网站「玄鸟 XUANNIAO-07」，以及用 MediaPipe 手势识别控制粒子花朵开合的「指尖花间」。">
+    <link rel="icon" href="images/touxiang.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a class="nav-brand" href="index.html">杨<span>杰</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="study.html">学习与目标</a></li>
+                <li><a href="works.html" class="active">我的作品</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <header class="hero wrap">
+        <div class="intro">
+            <img class="avatar" src="images/touxiang.jpg" alt="杨杰的头像">
+            <div>
+                <h1 class="name">我的作品</h1>
+                <p class="tagline">写过的网页，做出来的东西</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 作品一：战机模型 -->
+    <section class="wrap fade">
+        <h2>作品一 · 玄鸟 XUANNIAO-07</h2>
+
+        <a class="shot" href="https://mengqi.xyz" target="_blank" rel="noopener">
+            <img src="images/mengqi.jpg" alt="玄鸟 XUANNIAO-07 深空截击舰结构剖析页面截图">
+            <span class="shot-hint">点击打开 mengqi.xyz ↗</span>
+        </a>
+
+        <p style="margin-top:18px">
+            这是一个用来展示战机模型的网页，点开上面的截图就能进去看。
+            整艘「玄鸟 XUANNIAO-07」由 22 个零件拼成，
+            在浏览器里可以拖动旋转、滚轮缩放，从任意角度看这艘舰的造型。
+        </p>
+
+        <p style="margin-top:12px">
+            页面上还有几处我觉得挺有意思的交互：按 <b>E</b> 可以把全舰一键剖析，
+            22 个模块沿装配轴向外分解，看到内部的动力、航电和武器结构，再按一次重新合体；
+            按 <b>F</b> 点燃尾部聚变引擎的尾焰，推力滑杆能实时调整尾焰的长度和舰体震动；
+            按 <b>L</b> 发射翼尖和炮塔的激光。点击任意零件还能展开它的档案和参数。
+        </p>
+
+        <p style="margin-top:12px">
+            <b>需要说明的是</b>，这个页面不是我独立写出来的。以我现在的水平还写不了 Three.js
+            的 3D 场景，它是在 AI 工具的辅助下完成的 —— 我提出想法、描述想要的效果，
+            再一步一步调整文案、配色和交互细节。对我来说，它更像一个「学习样本」：
+            我知道了在浏览器里做一个 3D 页面大概是什么流程，也看到了好的交互应该长什么样。
+        </p>
+
+        <div class="specs">
+            <div><small>技术</small>Three.js / WebGL</div>
+            <div><small>制作方式</small>AI 工具辅助完成</div>
+            <div><small>模型</small>22 个模块 · 5 大系统</div>
+            <div><small>交互</small>旋转 · 缩放 · 剖析 · 开火</div>
+        </div>
+    </section>
+
+    <!-- 说明 -->
+    <section class="wrap fade">
+        <h2>关于这个作品</h2>
+        <p>做这个页面的时候，我主要想把「结构」讲清楚：一艘舰不是一个整体，
+            而是 22 个零件按装配关系拼起来的。所以整个页面围绕「剖析」来做，
+            把能拆开看这件事变成最主要的交互，而不是单纯转一圈看看外形。</p>
+        <p style="margin-top:12px">界面用了深色的 HUD 风格 —— 左上角是舰名和程序代号，右上角是实时遥测面板
+            （推力、航速、结构完整度、零件数），底部是一排功能键，整体尽量做得像一块操作终端，
+            而不是一张宣传图。</p>
+        <p style="margin-top:12px">代码层面靠的是 Three.js 的 WebGL 渲染和模型分解，
+            这部分我目前只能看懂个大概。把它放上来，一是想记录自己做过的东西，
+            二是提醒自己：离真正能独立做出这种页面，还有挺长一段路要走。</p>
+    </section>
+
+    <!-- 作品二：指尖花间 -->
+    <section class="wrap fade">
+        <h2>作品二 · 指尖花间 FINGERTIP BLOOM</h2>
+
+        <a class="shot" href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">
+            <img src="images/bloom.jpg" alt="指尖花间页面截图：深紫色背景中一朵由粒子组成的花">
+            <span class="shot-hint">点击打开 bloom.mengqi.xyz ↗</span>
+        </a>
+
+        <p style="margin-top:18px">
+            这个页面上没有鼠标可点的按钮 —— 它打开摄像头，看你的手。
+            五指收拢握拳，花就收成一枚含苞的花骨朵；手掌张开，
+            粒子状的花瓣从花心向外绽开；转动掌心，花会跟着一起转。
+        </p>
+
+        <ul class="list" style="margin-top:14px">
+            <li><b>握拳</b> —— 花瓣向内折叠、收紧，花朵收拢成一颗发光的苞。</li>
+            <li><b>张开手掌</b> —— 五指舒展，花瓣与光点从花心向外铺开，整朵花醒过来。</li>
+            <li><b>转动掌心</b> —— 花朵跟着手掌的转动一起倾斜、转向。</li>
+        </ul>
+
+        <p style="margin-top:14px">
+            它<b>完全跑在浏览器里</b>：手部的 21 个关键点由 MediaPipe 在本地识别，
+            摄像头画面既不上传也不经过任何服务器。所以第一次打开时要等几秒下载模型，
+            之后断网也能用。对隐私来说这也是更干净的做法 —— 画面根本没离开过这台电脑。
+        </p>
+
+        <p style="margin-top:12px">
+            <b>关于它是怎么来的</b>，和上面那件一样要说清楚：我是在网上看到一个手势识别的项目，
+            觉得「用拳头控制花开合」这个想法很妙，但自己写不出来。
+            于是我把它拆成一份写得比较具体的需求交给 AI —— 用什么渲染（Three.js 粒子）、
+            用什么认手（MediaPipe 的 21 个关键点）、要哪几种手势（握拳闭合、张开绽放、跟手转动）、
+            必须在本地 HTTP 服务里能跑起来，都是事先定好的。剩下的代码是 AI 写的，
+            我在这个过程里做的事是：把想要的效果描述清楚，跑起来看哪里不对，再回去改要求。
+        </p>
+
+        <div class="specs">
+            <div><small>技术</small>Three.js + MediaPipe Hands</div>
+            <div><small>识别方式</small>浏览器本地 · 画面不上传</div>
+            <div><small>交互</small>握拳收拢 · 张开绽放 · 转动跟手</div>
+            <div><small>特点</small>无需服务器 · 无摄像头可用鼠标</div>
+        </div>
+    </section>
+
+    <!-- 上线过程 -->
+    <section class="wrap fade">
+        <h2>它是怎么上线的</h2>
+        <p>两个作品都是同一个域名下的站点：玄鸟在 <a href="https://mengqi.xyz" target="_blank" rel="noopener">mengqi.xyz</a>，
+            指尖花间在 <a href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">bloom.mengqi.xyz</a>。
+            页面写完之后，把它们真正挂到网上这一步看起来和写代码没关系，但对我来说反而是最折腾的一段。</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="step-num">01</span>
+                <h3>把文件放进 GitHub</h3>
+                <p>我先把整个站点的文件提交到一个 GitHub 仓库里。GitHub 在这里不只是存代码的地方，
+                    更像一个「随时可以被别人读取的文件柜」—— 后面 Cloudflare 要从这个仓库里取文件，
+                    所以只要往仓库里推一次，网站的内容就更新了，不用再单独上传一遍。</p>
+            </div>
+            <div class="step">
+                <span class="step-num">02</span>
+                <h3>用 Cloudflare 托管和代理</h3>
+                <p>然后我在 Cloudflare 上接入这个仓库，让它来托管网站。Cloudflare 负责把仓库里的文件
+                    分发到各地节点、顺便处理 HTTPS 证书和缓存。这样访问者是从离自己最近的节点拿文件，
+                    不用连到某台具体的服务器上。整个过程不用我自己租服务器，也不用配置 Nginx。</p>
+            </div>
+            <div class="step">
+                <span class="step-num">03</span>
+                <h3>买一个自己的域名</h3>
+                <p>接下来是买域名。这一步花的时间比想象中多得多：我一开始找的是国外的域名服务商，
+                    选好域名、填完资料，卡在了付款——我的卡在那边付不了，试了几次都没成功。
+                    最后只好放弃，转回国内的域名服务商重新买了一次，才把 mengqi.xyz 这个域名拿到手。</p>
+            </div>
+            <div class="step">
+                <span class="step-num">04</span>
+                <h3>把域名指过去</h3>
+                <p>域名买好之后，还要把它和 Cloudflare 那边对上：在域名服务商的后台把 DNS 服务器
+                    改成 Cloudflare 给的地址，等解析生效。这一步我没有踩什么坑，但等待的过程挺煎熬，
+                    中间反复刷新页面，确认域名到底有没有指对地方。</p>
+            </div>
+            <div class="step">
+                <span class="step-num">05</span>
+                <h3>第二个作品只加了一条解析记录</h3>
+                <p>后来做指尖花间的时候，我发现完全不用从头再来一遍 —— 域名已经在手上，
+                    只要在 Cloudflare 里加一条 <code>bloom</code> 的解析记录，
+                    指向新的部署，它就挂在了 <code>bloom.mengqi.xyz</code> 上。
+                    这大概是我第一次真切体会到「域名是一棵树」：买一次，
+                    底下的二级域名想开多少个就开多少个。</p>
+            </div>
+        </div>
+
+        <p style="margin-top:18px">这件事给我的感受是：把网页做出来只是第一步，
+            让它真的能被别人打开，还要经过仓库、托管、域名、解析这一串环节。
+            中间任何一环出问题，前面做得再好看也没人能看到。</p>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="wrap">
+        <p>© <span id="year">2026</span> 杨杰 · 个人主页</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
