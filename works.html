@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的作品 · 杨杰</title>
-    <meta name="description" content="杨杰的作品：使用 Three.js 制作的战机模型展示网站「玄鸟 XUANNIAO-07」，以及用 MediaPipe 手势识别控制粒子花朵开合的「指尖花间」。">
+    <meta name="description" content="杨杰的作品：Three.js 战机模型展示网站「玄鸟 XUANNIAO-07」、MediaPipe 手势控制粒子花朵「指尖花间」，以及第三人称街机竞速页面「APEX DRIFT」。">
     <link rel="icon" href="images/touxiang.jpg">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -34,106 +34,177 @@
         </div>
     </header>
 
-    <!-- 作品一：战机模型 -->
+    <!-- 作品列表 -->
     <section class="wrap fade">
-        <h2>作品一 · 玄鸟 XUANNIAO-07</h2>
+        <h2>作品一览</h2>
 
-        <a class="shot" href="https://mengqi.xyz" target="_blank" rel="noopener">
-            <img src="images/mengqi.jpg" alt="玄鸟 XUANNIAO-07 深空截击舰结构剖析页面截图">
-            <span class="shot-hint">点击打开 mengqi.xyz ↗</span>
-        </a>
+        <div class="projects">
 
-        <p style="margin-top:18px">
-            这是一个用来展示战机模型的网页，点开上面的截图就能进去看。
-            整艘「玄鸟 XUANNIAO-07」由 22 个零件拼成，
-            在浏览器里可以拖动旋转、滚轮缩放，从任意角度看这艘舰的造型。
-        </p>
+            <!-- 作品一：战机模型 -->
+            <details class="project">
+                <summary class="project-summary">
+                    <span class="project-num">01</span>
+                    <span class="project-heading">
+                        <span class="project-name">玄鸟 XUANNIAO-07</span>
+                        <span class="project-desc">Three.js 战机模型展示 · 拖动旋转、一键剖析</span>
+                    </span>
+                    <span class="project-model">DeepSeek V4.1 Flash 1017</span>
+                    <span class="project-arrow" aria-hidden="true"></span>
+                </summary>
 
-        <p style="margin-top:12px">
-            页面上还有几处我觉得挺有意思的交互：按 <b>E</b> 可以把全舰一键剖析，
-            22 个模块沿装配轴向外分解，看到内部的动力、航电和武器结构，再按一次重新合体；
-            按 <b>F</b> 点燃尾部聚变引擎的尾焰，推力滑杆能实时调整尾焰的长度和舰体震动；
-            按 <b>L</b> 发射翼尖和炮塔的激光。点击任意零件还能展开它的档案和参数。
-        </p>
+                <div class="project-body">
+                    <a class="shot" href="https://mengqi.xyz" target="_blank" rel="noopener">
+                        <img src="images/mengqi.jpg" alt="玄鸟 XUANNIAO-07 深空截击舰结构剖析页面截图">
+                        <span class="shot-hint">点击打开 mengqi.xyz ↗</span>
+                    </a>
 
-        <p style="margin-top:12px">
-            <b>需要说明的是</b>，这个页面不是我独立写出来的。以我现在的水平还写不了 Three.js
-            的 3D 场景，它是在 AI 工具的辅助下完成的 —— 我提出想法、描述想要的效果，
-            再一步一步调整文案、配色和交互细节。对我来说，它更像一个「学习样本」：
-            我知道了在浏览器里做一个 3D 页面大概是什么流程，也看到了好的交互应该长什么样。
-        </p>
+                    <p style="margin-top:18px">
+                        这是一个用来展示战机模型的网页。
+                        整艘「玄鸟 XUANNIAO-07」由 22 个零件拼成，
+                        在浏览器里可以拖动旋转、滚轮缩放，从任意角度看这艘舰的造型。
+                    </p>
 
-        <div class="specs">
-            <div><small>技术</small>Three.js / WebGL</div>
-            <div><small>制作方式</small>AI 工具辅助完成</div>
-            <div><small>模型</small>22 个模块 · 5 大系统</div>
-            <div><small>交互</small>旋转 · 缩放 · 剖析 · 开火</div>
-        </div>
-    </section>
+                    <p style="margin-top:12px">
+                        页面上还有几处我觉得挺有意思的交互：按 <b>E</b> 可以把全舰一键剖析，
+                        22 个模块沿装配轴向外分解，看到内部的动力、航电和武器结构，再按一次重新合体；
+                        按 <b>F</b> 点燃尾部聚变引擎的尾焰，推力滑杆能实时调整尾焰的长度和舰体震动；
+                        按 <b>L</b> 发射翼尖和炮塔的激光。点击任意零件还能展开它的档案和参数。
+                    </p>
 
-    <!-- 说明 -->
-    <section class="wrap fade">
-        <h2>关于这个作品</h2>
-        <p>做这个页面的时候，我主要想把「结构」讲清楚：一艘舰不是一个整体，
-            而是 22 个零件按装配关系拼起来的。所以整个页面围绕「剖析」来做，
-            把能拆开看这件事变成最主要的交互，而不是单纯转一圈看看外形。</p>
-        <p style="margin-top:12px">界面用了深色的 HUD 风格 —— 左上角是舰名和程序代号，右上角是实时遥测面板
-            （推力、航速、结构完整度、零件数），底部是一排功能键，整体尽量做得像一块操作终端，
-            而不是一张宣传图。</p>
-        <p style="margin-top:12px">代码层面靠的是 Three.js 的 WebGL 渲染和模型分解，
-            这部分我目前只能看懂个大概。把它放上来，一是想记录自己做过的东西，
-            二是提醒自己：离真正能独立做出这种页面，还有挺长一段路要走。</p>
-    </section>
+                    <p style="margin-top:12px">
+                        <b>需要说明的是</b>，这个页面不是我独立写出来的。以我现在的水平还写不了 Three.js
+                        的 3D 场景，它是在 AI 工具的辅助下完成的 —— 我提出想法、描述想要的效果，
+                        再一步一步调整文案、配色和交互细节。对我来说，它更像一个「学习样本」：
+                        我知道了在浏览器里做一个 3D 页面大概是什么流程，也看到了好的交互应该长什么样。
+                    </p>
 
-    <!-- 作品二：指尖花间 -->
-    <section class="wrap fade">
-        <h2>作品二 · 指尖花间 FINGERTIP BLOOM</h2>
+                    <div class="specs">
+                        <div><small>技术</small>Three.js / WebGL</div>
+                        <div><small>制作模型</small>DeepSeek V4.1 Flash 1017</div>
+                        <div><small>模型</small>22 个模块 · 5 大系统</div>
+                        <div><small>交互</small>旋转 · 缩放 · 剖析 · 开火</div>
+                    </div>
 
-        <a class="shot" href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">
-            <img src="images/bloom.jpg" alt="指尖花间页面截图：深紫色背景中一朵由粒子组成的花">
-            <span class="shot-hint">点击打开 bloom.mengqi.xyz ↗</span>
-        </a>
+                    <h3 class="project-subhead">关于这个作品</h3>
+                    <p>做这个页面的时候，我主要想把「结构」讲清楚：一艘舰不是一个整体，
+                        而是 22 个零件按装配关系拼起来的。所以整个页面围绕「剖析」来做，
+                        把能拆开看这件事变成最主要的交互，而不是单纯转一圈看看外形。</p>
+                    <p style="margin-top:12px">界面用了深色的 HUD 风格 —— 左上角是舰名和程序代号，右上角是实时遥测面板
+                        （推力、航速、结构完整度、零件数），底部是一排功能键，整体尽量做得像一块操作终端，
+                        而不是一张宣传图。</p>
+                    <p style="margin-top:12px">代码层面靠的是 Three.js 的 WebGL 渲染和模型分解，
+                        这部分我目前只能看懂个大概。把它放上来，一是想记录自己做过的东西，
+                        二是提醒自己：离真正能独立做出这种页面，还有挺长一段路要走。</p>
+                </div>
+            </details>
 
-        <p style="margin-top:18px">
-            这个页面上没有鼠标可点的按钮 —— 它打开摄像头，看你的手。
-            五指收拢握拳，花就收成一枚含苞的花骨朵；手掌张开，
-            粒子状的花瓣从花心向外绽开；转动掌心，花会跟着一起转。
-        </p>
+            <!-- 作品二：指尖花间 -->
+            <details class="project">
+                <summary class="project-summary">
+                    <span class="project-num">02</span>
+                    <span class="project-heading">
+                        <span class="project-name">指尖花间 FINGERTIP BLOOM</span>
+                        <span class="project-desc">MediaPipe 手势识别 · 握拳收拢、张开绽放</span>
+                    </span>
+                    <span class="project-model">DeepSeek V4.1 Flash 1017</span>
+                    <span class="project-arrow" aria-hidden="true"></span>
+                </summary>
 
-        <ul class="list" style="margin-top:14px">
-            <li><b>握拳</b> —— 花瓣向内折叠、收紧，花朵收拢成一颗发光的苞。</li>
-            <li><b>张开手掌</b> —— 五指舒展，花瓣与光点从花心向外铺开，整朵花醒过来。</li>
-            <li><b>转动掌心</b> —— 花朵跟着手掌的转动一起倾斜、转向。</li>
-        </ul>
+                <div class="project-body">
+                    <a class="shot" href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">
+                        <img src="images/bloom.jpg" alt="指尖花间页面截图：深紫色背景中一朵由粒子组成的花">
+                        <span class="shot-hint">点击打开 bloom.mengqi.xyz ↗</span>
+                    </a>
 
-        <p style="margin-top:14px">
-            它<b>完全跑在浏览器里</b>：手部的 21 个关键点由 MediaPipe 在本地识别，
-            摄像头画面既不上传也不经过任何服务器。所以第一次打开时要等几秒下载模型，
-            之后断网也能用。对隐私来说这也是更干净的做法 —— 画面根本没离开过这台电脑。
-        </p>
+                    <p style="margin-top:18px">
+                        这个页面上没有鼠标可点的按钮 —— 它打开摄像头，看你的手。
+                        五指收拢握拳，花就收成一枚含苞的花骨朵；手掌张开，
+                        粒子状的花瓣从花心向外绽开；转动掌心，花会跟着一起转。
+                    </p>
 
-        <p style="margin-top:12px">
-            <b>关于它是怎么来的</b>，和上面那件一样要说清楚：我是在网上看到一个手势识别的项目，
-            觉得「用拳头控制花开合」这个想法很妙，但自己写不出来。
-            于是我把它拆成一份写得比较具体的需求交给 AI —— 用什么渲染（Three.js 粒子）、
-            用什么认手（MediaPipe 的 21 个关键点）、要哪几种手势（握拳闭合、张开绽放、跟手转动）、
-            必须在本地 HTTP 服务里能跑起来，都是事先定好的。剩下的代码是 AI 写的，
-            我在这个过程里做的事是：把想要的效果描述清楚，跑起来看哪里不对，再回去改要求。
-        </p>
+                    <ul class="list" style="margin-top:14px">
+                        <li><b>握拳</b> —— 花瓣向内折叠、收紧，花朵收拢成一颗发光的苞。</li>
+                        <li><b>张开手掌</b> —— 五指舒展，花瓣与光点从花心向外铺开，整朵花醒过来。</li>
+                        <li><b>转动掌心</b> —— 花朵跟着手掌的转动一起倾斜、转向。</li>
+                    </ul>
 
-        <div class="specs">
-            <div><small>技术</small>Three.js + MediaPipe Hands</div>
-            <div><small>识别方式</small>浏览器本地 · 画面不上传</div>
-            <div><small>交互</small>握拳收拢 · 张开绽放 · 转动跟手</div>
-            <div><small>特点</small>无需服务器 · 无摄像头可用鼠标</div>
+                    <p style="margin-top:14px">
+                        它<b>完全跑在浏览器里</b>：手部的 21 个关键点由 MediaPipe 在本地识别，
+                        摄像头画面既不上传也不经过任何服务器。所以第一次打开时要等几秒下载模型，
+                        之后断网也能用。对隐私来说这也是更干净的做法 —— 画面根本没离开过这台电脑。
+                    </p>
+
+                    <p style="margin-top:12px">
+                        <b>关于它是怎么来的</b>，和上面那件一样要说清楚：我是在网上看到一个手势识别的项目，
+                        觉得「用拳头控制花开合」这个想法很妙，但自己写不出来。
+                        于是我把它拆成一份写得比较具体的需求交给 AI —— 用什么渲染（Three.js 粒子）、
+                        用什么认手（MediaPipe 的 21 个关键点）、要哪几种手势（握拳闭合、张开绽放、跟手转动）、
+                        必须在本地 HTTP 服务里能跑起来，都是事先定好的。剩下的代码是 AI 写的，
+                        我在这个过程里做的事是：把想要的效果描述清楚，跑起来看哪里不对，再回去改要求。
+                    </p>
+
+                    <div class="specs">
+                        <div><small>技术</small>Three.js + MediaPipe Hands</div>
+                        <div><small>制作模型</small>DeepSeek V4.1 Flash 1017</div>
+                        <div><small>识别方式</small>浏览器本地 · 画面不上传</div>
+                        <div><small>交互</small>握拳收拢 · 张开绽放 · 转动跟手</div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- 作品三：APEX DRIFT -->
+            <details class="project">
+                <summary class="project-summary">
+                    <span class="project-num">03</span>
+                    <span class="project-heading">
+                        <span class="project-name">APEX DRIFT</span>
+                        <span class="project-desc">第三人称街机竞速 · 3 圈计时赛</span>
+                    </span>
+                    <span class="project-model">DeepSeek V4.1 Flash 1214</span>
+                    <span class="project-arrow" aria-hidden="true"></span>
+                </summary>
+
+                <div class="project-body">
+                    <a class="shot" href="https://apexdrift.mengqi.xyz/" target="_blank" rel="noopener">
+                        <img src="images/apex.jpg" alt="APEX DRIFT 赛车页面截图：标题界面与橙色跑车">
+                        <span class="shot-hint">点击打开 apexdrift.mengqi.xyz ↗</span>
+                    </a>
+
+                    <p style="margin-top:18px">
+                        这是一个第三人称街机竞速页面：在浏览器里开一辆赛车跑 3 圈计时赛，
+                        油门、刹车、转向、手刹漂移和氮气加速都做在了同一页里。
+                        整个页面打包在一个 HTML 文件中，打开就能直接跑。
+                    </p>
+
+                    <ul class="list" style="margin-top:14px">
+                        <li><b>W / S</b> —— 油门、刹车与倒车；<b>A / D</b> —— 左右转向。</li>
+                        <li><b>空格</b> —— 手刹漂移；<b>Shift</b> —— 氮气加速。</li>
+                        <li><b>R</b> —— 复位到赛道；<b>P</b> —— 暂停；<b>M</b> —— 静音。</li>
+                    </ul>
+
+                    <p style="margin-top:14px">
+                        这个项目用的是 <b>DeepSeek V4.1 Flash 1214</b>，也是我做的第三个网页作品。
+                        从标题界面按 START ENGINE 就能进入比赛，跑完 3 圈后会显示总用时和最快单圈。
+                    </p>
+
+                    <div class="specs">
+                        <div><small>技术</small>Three.js / WebGL</div>
+                        <div><small>制作模型</small>DeepSeek V4.1 Flash 1214</div>
+                        <div><small>玩法</small>第三人称 · 3 圈计时赛</div>
+                        <div><small>操作</small>油门 · 刹车 · 漂移 · 氮气</div>
+                    </div>
+                </div>
+            </details>
+
         </div>
     </section>
 
     <!-- 上线过程 -->
     <section class="wrap fade">
         <h2>它是怎么上线的</h2>
-        <p>两个作品都是同一个域名下的站点：玄鸟在 <a href="https://mengqi.xyz" target="_blank" rel="noopener">mengqi.xyz</a>，
-            指尖花间在 <a href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">bloom.mengqi.xyz</a>。
+        <p>三个作品都是同一个域名下的站点：玄鸟在 <a href="https://mengqi.xyz" target="_blank" rel="noopener">mengqi.xyz</a>，
+            指尖花间在 <a href="https://bloom.mengqi.xyz/" target="_blank" rel="noopener">bloom.mengqi.xyz</a>，
+            赛车在 <a href="https://apexdrift.mengqi.xyz/" target="_blank" rel="noopener">apexdrift.mengqi.xyz</a>。
             页面写完之后，把它们真正挂到网上这一步看起来和写代码没关系，但对我来说反而是最折腾的一段。</p>
 
         <div class="steps">
@@ -167,10 +238,11 @@
             </div>
             <div class="step">
                 <span class="step-num">05</span>
-                <h3>第二个作品只加了一条解析记录</h3>
-                <p>后来做指尖花间的时候，我发现完全不用从头再来一遍 —— 域名已经在手上，
-                    只要在 Cloudflare 里加一条 <code>bloom</code> 的解析记录，
-                    指向新的部署，它就挂在了 <code>bloom.mengqi.xyz</code> 上。
+                <h3>后来每加一个作品只加一条解析记录</h3>
+                <p>后来做指尖花间和赛车的时候，我发现完全不用从头再来一遍 —— 域名已经在手上，
+                    只要在 Cloudflare 里各加一条解析记录（<code>bloom</code>、<code>apexdrift</code>），
+                    指向新的部署，它们就分别挂在了 <code>bloom.mengqi.xyz</code> 和
+                    <code>apexdrift.mengqi.xyz</code> 上。
                     这大概是我第一次真切体会到「域名是一棵树」：买一次，
                     底下的二级域名想开多少个就开多少个。</p>
             </div>

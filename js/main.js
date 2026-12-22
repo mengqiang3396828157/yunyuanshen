@@ -29,4 +29,15 @@ document.documentElement.classList.add('js');
         // 不支持时直接显示
         targets.forEach(function (el) { el.classList.add('show'); });
     }
+
+    /* 作品折叠栏：一次只展开一个 */
+    var projects = document.querySelectorAll('details.project');
+    projects.forEach(function (item) {
+        item.addEventListener('toggle', function () {
+            if (!item.open) return;
+            projects.forEach(function (other) {
+                if (other !== item) other.open = false;
+            });
+        });
+    });
 })();
