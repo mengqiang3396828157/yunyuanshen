@@ -324,6 +324,71 @@ header.hero {
     color: #8a919b;
 }
 
+/* 正在做的比赛项目 */
+.now {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px;
+    border: 1px solid #e6e8ec;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.now-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.now-body h3 {
+    margin: 12px 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #2b2f36;
+}
+
+.now-body p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #5c6370;
+}
+
+.now-body .skill-do {
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.now-shot {
+    flex: none;
+    width: 220px;
+    margin: 0;
+    border: 1px solid #e6e8ec;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(47, 111, 208, 0.06);
+}
+
+.now-shot a {
+    display: block;
+    border-bottom: none;
+}
+
+.now-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.now-shot figcaption {
+    padding: 8px 10px;
+    border-top: 1px solid #eef0f3;
+    font-size: 12px;
+    color: #8a919b;
+    text-align: center;
+}
+
 /* 获奖卡片 */
 .award {
     display: flex;
@@ -649,6 +714,31 @@ details[open] .project-body {
     background: rgba(47, 111, 208, 0.88);
 }
 
+/* 手机截图并排展示 */
+.shot-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.shot-pair .shot {
+    background: #f4f6f9;
+}
+
+.shot-pair .shot img {
+    width: 100%;
+    height: auto;
+}
+
+.shot-pair .shot-hint {
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
 .specs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -783,6 +873,61 @@ footer {
 }
 
 @media (max-width: 600px) {
+    .wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nav-inner {
+        height: auto;
+        min-height: 58px;
+        padding: 8px 16px;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 4px 8px;
+        font-size: 13px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    .award {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 16px;
+    }
+
+    .award-medal {
+        font-size: 22px;
+    }
+
+    .award-date {
+        width: 100%;
+        padding-top: 0;
+        white-space: normal;
+    }
+
+    .now {
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .now-shot {
+        width: 100%;
+        max-width: 260px;
+        align-self: center;
+    }
+
     .project-summary {
         grid-template-columns: auto 1fr auto;
         row-gap: 6px;
